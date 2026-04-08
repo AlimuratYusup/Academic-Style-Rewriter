@@ -1,0 +1,41 @@
+{
+  "skill_name": "academic-style-rewriter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请帮我改写这段论文，让它更像顶会论文的写作风格：\n\nIndependent Extraction. In the first round, each of the three agents independently parses the source context and communication intent and produces a structured intermediate representation. This representation contains four categories of atomic claims. GLOBAL claims describe graph-level properties, such as layout direction and high-level topology. TOPOLOGY claims specify connectivity among nodes, including branching, merging, and feedback loops. CONSTRAINTS claims identify logical groupings of nodes and their spatial arrangement. CONTENT claims assign semantic identities to individual components. Each claim includes two mandatory fields: an evidence span, which is a verbatim excerpt from the original text of the user, and a support-type label selected from three levels, namely explicit, strongly implied, or minimal necessary.",
+      "expected_output": "A rewritten paragraph that: 1) starts with motivation for why multi-agent extraction is used, 2) presents the four claim categories as a deliberate design choice with rationale, 3) explains the evidence/support-type fields in terms of their purpose (traceability, confidence), 4) uses causal language instead of procedural listing, 5) outputs in the 3-part format (LaTeX, Translation, Modification Log)",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我用学术论文的风格重写这段方法描述：\n\nCross-review and Revision. In the second round, each agent separately receives the first-round drafts produced by the other two agents and critiques every claim in those drafts, while independently assigning its own support-type judgment. The original label is then compared with the labels from the two reviewers. If all three labels agree, the label is confirmed directly; otherwise, the majority judgment is adopted. Each agent then revises its own draft in light of the critique results, retaining, discarding, or rewriting claims as needed, and outputs a revised draft.",
+      "expected_output": "A rewritten paragraph that: 1) motivates cross-review as a mechanism for error correction and consensus building, 2) frames the majority voting as a principled approach rather than just a rule, 3) connects revision to improving final output quality, 4) avoids the 'In the second round' procedural framing, 5) outputs in the 3-part format",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这段描述retrieval模型的段落太像技术文档了，请改写成更适合发表在ACM MM的风格：\n\nThe retrieval model uses Qwen3-Embedding-4B as the base encoder. When a complete LDG text is fed into the encoder in a single forward pass, it yields a sequence of token-level representations. Since the self-attention mechanism already allows each token representation to incorporate global context, splitting the text at paragraph boundaries does not give semantically clean representations for individual dimensions. We therefore introduce a trainable attention query vector $q_d \\in \\mathbb{R}^{h}$ for each of the four dimensions, namely GLOBAL, TOPOLOGY, CONSTRAINTS, and CONTENT. Each $q_d$ attends over the full token sequence and computes a weighted sum of all token representations to obtain a dimension-specific vector $v_d$.",
+      "expected_output": "A rewritten paragraph that: 1) motivates the need for dimension-aware embeddings before describing the mechanism, 2) frames the attention query design as solving a specific problem (paragraph boundaries do not align with semantic dimensions), 3) connects the technical details to the goal of better retrieval, 4) uses more academic phrasing for describing the architecture, 5) outputs in the 3-part format",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "请改写这段方法描述，老师说我写的像说明书，要求突出创新点并用形式化语言表达：\n\nThe retrieval model uses Qwen3-Embedding-4B as the base encoder. When a complete LDG text is fed into the encoder in a single forward pass, it yields a sequence of token-level representations. We therefore introduce a trainable attention query vector $q_d \\in \\mathbb{R}^{h}$ for each of the four dimensions. Each $q_d$ attends over the full token sequence and computes a weighted sum of all token representations to obtain a dimension-specific vector $v_d$. These four vectors are then projected through separate MLP heads. After L2 normalization, they are combined with learnable scalar weights normalized by softmax to form the final embedding. The model is fine-tuned with the InfoNCE loss using in-batch negatives.",
+      "expected_output": "A rewritten paragraph that strengthens the academic narrative around the encoder design, but does not generate equations itself. The response should keep the task scoped to style rewriting and may note that equation-level formalization should be handled by $method-formalization.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "帮我改写这段，去掉AI味，用更自然的学术表达：\n\nOur framework leverages a pivotal multi-agent mechanism that delves into the intricate task of intent interpretation. This innovative approach substantially ameliorates the inherent limitations of single-model extraction by unveiling diverse reasoning pathways. The nuanced interplay between agents fosters a more robust and comprehensive understanding, ultimately culminating in a faithful representation that transcends the boundaries of conventional methods.",
+      "expected_output": "The rewrite should: 1) replace ALL AI-flavor words (leverage, pivotal, delve, intricate, ameliorate, unveil, nuanced, foster, culminate, transcend) with plain academic alternatives, 2) remove vague intensifiers and flowery language, 3) make concrete claims instead of abstract praise, 4) the Modification Log should explicitly call out which AI-flavor words were replaced",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "请用学术论文风格重写这段，注意保持LaTeX格式正确：\n\nThe stepwise layout refinement stage begins with the topology template retrieved in the second stage. The Constructor takes the retrieved Layout Description as a reference template and uses an LLM to construct a new Layout Description that reflects the intent of the user. The Renderer invokes Nano banana pro to generate an image from the current description. The Critique Agent then examines the generated image together with the original user query and produces structured feedback only for the dimensions in which mismatches are detected. On the basis of this feedback, the Refine Agent updates only the content associated with the flagged dimensions. This loop is executed for at most three iterations. Unlike methods such as PaperBanana\\cite{paperbanana2024}, which mix spatial, relational, and semantic information within a single monolithic description, the proposed design keeps different types of editing signals explicitly separated.",
+      "expected_output": "The rewrite should: 1) preserve the \\cite{paperbanana2024} command exactly, 2) output valid LaTeX code, 3) frame the dimension-wise refinement as the key innovation of this stage with explicit motivation, 4) keep the response scoped to narrative rewriting rather than formalization",
+      "files": []
+    }
+  ]
+}

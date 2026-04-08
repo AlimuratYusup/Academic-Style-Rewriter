@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Style Rewriter"
+  short_description: "Section-aware academic rewrite; methodology module included"
+  default_prompt: "Use $academic-style-rewriter to rewrite this methodology or system paragraph into reviewer-facing conference prose without forcing a one-size-fits-all template."
